@@ -14,9 +14,17 @@ import {
 const CUP_ML = 250; // internal storage uses ml; UI default uses cups
 const DEFAULT_GOAL_CUPS = 8;
 
+// Demo friends (replace with real data later)
+const FRIENDS = [
+  { id: 'gd', name: 'G', avatar: 'https://i.pravatar.cc/96?img=12' },
+  { id: 'dm', name: 'D', avatar: 'https://i.pravatar.cc/96?img=32' },
+  { id: 'aa', name: 'A', avatar: 'https://i.pravatar.cc/96?img=48' },
+];
+
 export default function App() {
   const goalMl = DEFAULT_GOAL_CUPS * CUP_ML;
 
+  const [tab, setTab] = useState('home'); // 'home' | 'calendar' (stub)
   const [currentMl, setCurrentMl] = useState(0);
 
   const progress = useMemo(() => {
@@ -46,43 +54,83 @@ export default function App() {
 
       {/* Top bar */}
       <View style={styles.topBar}>
-        <Text style={styles.topTitle}>Today</Text>
-        <Text style={styles.topAction}>⋯</Text>
+        <Text style={styles.topTitle}>{tab === 'home' ? 'Today' : 'Calendar'}</Text>
+        <View style={styles.topTabs}>
+          <Pressable onPress={() => setTab('home')} style={[styles.topTab, tab === 'home' && styles.topTabActive]}>
+            <Text style={[styles.topTabText, tab === 'home' && styles.topTabTextActive]}>Home</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setTab('calendar')}
+            style={[styles.topTab, tab === 'calendar' && styles.topTabActive]}
+          >
+            <Text style={[styles.topTabText, tab === 'calendar' && styles.topTabTextActive]}>Calendar</Text>
+          </Pressable>
+        </View>
       </View>
 
-      {/* Info line */}
-      <View style={styles.infoLine}>
-        <Text style={styles.infoPrimary}>
-          {formatCups(currentCups)} / {DEFAULT_GOAL_CUPS} cups
-        </Text>
-        <Text style={styles.infoSecondary}>
-          {currentMl} / {goalMl} ml
-        </Text>
-      </View>
+      {tab === 'home' ? (
+        <>
+          {/* Info line */}
+          <View style={styles.infoLine}>
+            <Text style={styles.infoPrimary}>
+              {formatCups(currentCups)} / {DEFAULT_GOAL_CUPS} cups
+            </Text>
+            <Text style={styles.infoSecondary}>
+              {currentMl} / {goalMl} ml
+            </Text>
+          </View>
 
-      {/* Hero cup */}
-      <View style={styles.hero}>
-        <Cup progressAnim={fillAnim} />
-      </View>
+          {/* Hero cup */}
+          <View style={styles.hero}>
+            <Cup progressAnim={fillAnim} friends={FRIENDS} />
+          </View>
 
-      {/* Bottom buttons */}
-      <View style={styles.bottom}>
-        <PrimaryButton label="+250" onPress={() => onAdd(250)} />
-        <PrimaryButton label="+125" onPress={() => onAdd(125)} />
-      </View>
+          {/* Bottom buttons */}
+          <View style={styles.bottom}>
+            <PrimaryButton label="+250" onPress={() => onAdd(250)} />
+            <PrimaryButton label="+125" onPress={() => onAdd(125)} />
+          </View>
+        </>
+      ) : (
+        <View style={styles.calendarStub}>
+          <Text style={styles.calendarStubTitle}>Calendar (stub)</Text>
+          <Text style={styles.calendarStubText}>Next: 最近 7 天 / 月视图 + 点一天看详情</Text>
+        </View>
+      )}
     </SafeAreaView>
   );
 }
 
-function Cup({ progressAnim }) {
+function Cup({ progressAnim, friends }) {
   // Interpolate to height percentage inside the cup
   const fillHeight = progressAnim.interpolate({
     inputRange: [0, 1],
     outputRange: ['0%', '100%'],
   });
 
+  // Friend "climb" positions: map to cup height with slight offsets
+  const friendTops = (friends || []).map((_, i) =>
+    progressAnim.interpolate({
+      inputRange: [0, 1],
+      // cupInner height is roughly cupOuter height - padding*2 (360 - 20)
+      // We want avatars to climb upward: at 0 progress sit near bottom; at 1 near top.
+      outputRange: [290 - i * 34, 26 + i * 22],
+    })
+  );
+
   return (
     <View style={styles.cupWrap}>
+      {/* avatars climb on the OUTSIDE right wall */}
+      <View style={styles.friendRail}>
+        {(friends || []).map((f, idx) => (
+          <Animated.View key={f.id} style={[styles.friendAvatarWrap, { top: friendTops[idx] }]}>
+            <View style={styles.friendAvatar}>
+              <Text style={styles.friendAvatarText}>{(f.name || '?').slice(0, 1)}</Text>
+            </View>
+          </Animated.View>
+        ))}
+      </View>
+
       <View style={styles.cupOuter}>
         <View style={styles.cupInner}>
           <Animated.View
@@ -155,6 +203,32 @@ const styles = StyleSheet.create({
     opacity: 0.45,
   },
 
+  topTabs: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+  },
+  topTab: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(17,24,39,0.10)',
+    backgroundColor: '#FFFFFF',
+  },
+  topTabActive: {
+    borderColor: 'rgba(17,24,39,0.16)',
+    backgroundColor: 'rgba(17,24,39,0.04)',
+  },
+  topTabText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: 'rgba(17,24,39,0.55)',
+  },
+  topTabTextActive: {
+    color: '#111827',
+  },
+
   infoLine: {
     paddingHorizontal: 20,
     paddingTop: 6,
@@ -180,6 +254,33 @@ const styles = StyleSheet.create({
 
   cupWrap: {
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+  friendRail: {
+    position: 'absolute',
+    right: -38,
+    top: 10,
+    width: 36,
+    height: 360,
+  },
+  friendAvatarWrap: {
+    position: 'absolute',
+    right: 0,
+  },
+  friendAvatar: {
+    width: 30,
+    height: 30,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: 'rgba(17,24,39,0.14)',
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  friendAvatarText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#111827',
   },
   cupOuter: {
     width: 220,
@@ -209,6 +310,22 @@ const styles = StyleSheet.create({
     height: 8,
     borderRadius: 999,
     backgroundColor: 'rgba(17,24,39,0.06)',
+  },
+
+  calendarStub: {
+    flex: 1,
+    paddingHorizontal: 20,
+    paddingTop: 20,
+  },
+  calendarStubTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  calendarStubText: {
+    marginTop: 8,
+    fontSize: 13,
+    color: '#6B7280',
   },
 
   bottom: {
