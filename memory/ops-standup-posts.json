@@ -1,0 +1,39 @@
+{
+  "posts": [
+    {
+      "url": "https://www.xiaohongshu.com/explore/67be4c51000000000b00ef32",
+      "platform": "XHS",
+      "person": "ST",
+      "date": "2026-02-26",
+      "topic": "连接了小龙虾的GA 推进peer Kael 发了XHS帖子感谢OpenClaw救了我一天  人在滑雪场，作业在家",
+      "content_type": "",
+      "metrics": {},
+      "metrics_history": [],
+      "added_at": "2026-02-26T11:52:21.935654+08:00"
+    },
+    {
+      "url": "http://xhslink.com/o/3lnpAmNDg8u",
+      "platform": "XHS",
+      "person": "吴玥",
+      "date": "2026-02-26",
+      "topic": "今天给小龙虾连了GA 然后在做peer kael, 发帖感谢openclaw救我一命… tldr: 人在滑雪场，作业在家...",
+      "content_type": "",
+      "metrics": {},
+      "metrics_history": [],
+      "added_at": "2026-02-26T12:47:23.011859+08:00"
+    },
+    {
+      "url": "http://xhslink.com/o/8COvcFzWnYW",
+      "platform": "XHS",
+      "person": "吴玥",
+      "date": "2026-02-26",
+      "topic": "组会汇报必看：学会这个prompt汇报不再慌乱 在学术或...  复制后打开【小红书】查看笔记！ 发布了这个",
+      "content_type": "",
+      "metrics": {},
+      "metrics_history": [],
+      "added_at": "2026-02-26T12:47:27.005654+08:00"
+    }
+  ],
+  "feishu_standup_doc_id": "GZl3dtwymodYfFxsroMcf0QbnTe",
+  "feishu_tracker_doc_id": "TN2Cd0FXOo0ZSoxHJ16cYdzInye"
+}
