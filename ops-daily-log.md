@@ -18,7 +18,7 @@
 
 ### 工作提醒
 - [ ] Blog 第二个 TODO：请运营同学在文档评论（链接：https://unispark.feishu.cn/wiki/Qzxbwj8Wsic3jgk1D6pcld73n5g）
-- [ ] regularly 使用 dev.kael.im 功能，提交使用感受并记录 bug
+- [ ] regularly 使用 dev.kael.im 功能，提交使用感受，并 record bug
 
 ### 吴玥
 - ⚠️ 待更新
