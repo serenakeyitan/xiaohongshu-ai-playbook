@@ -4,7 +4,7 @@ import subprocess
 from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
-ORG = "unispark-inc"
+ORG = "unispark"
 MAX_ITEMS = 50
 
 
