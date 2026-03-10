@@ -4,6 +4,8 @@
 
 ## 1) 小红书（已确认）
 
+详细执行标准见：`references/xiaohongshu-playbook.md`
+
 ### 日期与命名
 - 日期口径：北京时间（UTC+8）
 - 目录命名建议：`money_daily_YYYYMMDD`（按北京时间）

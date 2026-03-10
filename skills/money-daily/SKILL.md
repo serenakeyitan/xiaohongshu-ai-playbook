@@ -28,3 +28,4 @@ description: 运营“搞钱日报”内容系列：将日报文案改写为简�
 ## References
 - 平台规则总表：`references/platform-rules.md`
 - 日报写作模板：`references/storytelling-template.md`
+- 小红书完整执行手册：`references/xiaohongshu-playbook.md`（当用户要“同款风格/直出格式/按之前那套来”时优先读取）
